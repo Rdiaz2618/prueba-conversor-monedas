@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Conversor de pesos chilenos usando los indicadores económicos de mindicador.cl."
+    />
+    <title>Conversor de monedas</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <h1>Conversor de monedas Nacional</h1>
+
+      <section class="converter" aria-labelledby="titulo-conversor">
+        <h2 id="titulo-conversor">Pesos CLP</h2>
+
+        <form id="formulario-conversor">
+          <label class="sr-only" for="monto">Monto en pesos chilenos</label>
+          <input
+            id="monto"
+            type="number"
+            min="1"
+            step="1"
+            placeholder="Ingrese el monto en CLP"
+            required
+          />
+
+          <label for="moneda">Moneda a convertir:</label>
+          <select id="moneda" required>
+            <option value="">Cargando monedas...</option>
+          </select>
+
+          <button id="boton-buscar" type="submit" disabled>Buscar</button>
+        </form>
+
+        <p id="resultado" class="result" aria-live="polite">...</p>
+        <p id="mensaje-error" class="error-message" role="alert"></p>
+      </section>
+
+      <section id="seccion-grafico" class="chart-section" hidden>
+        <h2>Historial de los últimos 10 días</h2>
+        <div class="chart-container">
+          <canvas id="grafico-moneda"></canvas>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+    <script src="assets/js/script.js"></script>
+  </body>
+</html>
